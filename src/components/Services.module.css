@@ -1,0 +1,128 @@
+.section {
+  padding: 6rem 8%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.title em { font-style: italic; color: var(--gold); }
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 280px;
+  text-align: right;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--ink-faint);
+}
+
+.card {
+  padding: 2.5rem 1.75rem;
+  border-right: 1px solid var(--ink-faint);
+  transition: background 0.3s, color 0.3s;
+  cursor: default;
+}
+.card:last-child { border-right: none; }
+
+.cardHovered {
+  background: var(--forest);
+}
+.cardHovered .num,
+.cardHovered .cardDesc,
+.cardHovered .list li {
+  color: rgba(255, 255, 255, 0.65);
+}
+.cardHovered .cardTitle { color: var(--gold-light); }
+.cardHovered .iconWrap {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.num {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+
+.iconWrap {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.25rem;
+  transition: border-color 0.3s;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+  transition: color 0.3s;
+}
+
+.cardDesc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  transition: color 0.3s;
+}
+
+.list {
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.list li {
+  padding: 0.28rem 0 0.28rem 1rem;
+  position: relative;
+  transition: color 0.3s;
+}
+.list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card { border-bottom: 1px solid var(--ink-faint); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .subtitle { text-align: left; max-width: 100%; }
+}

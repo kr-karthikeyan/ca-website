@@ -1,0 +1,42 @@
+.footer {
+  background: var(--ink);
+  padding: 2.5rem 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+.logo span { color: var(--gold); }
+
+.links {
+  display: flex;
+  gap: 2rem;
+}
+.link {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.link:hover { color: var(--gold); }
+
+.copy {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .footer { flex-direction: column; text-align: center; gap: 1.25rem; }
+  .links { justify-content: center; }
+}
